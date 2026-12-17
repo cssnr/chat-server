@@ -17,11 +17,11 @@
     "tsc": "npx tsc --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.120",
-    "@ai-sdk/google": "^4.0.139",
-    "@ai-sdk/openai": "^4.0.134",
-    "@ai-sdk/openai-compatible": "^3.0.105",
-    "ai": "^7.1.5",
+    "@ai-sdk/anthropic": "^4.0.124",
+    "@ai-sdk/google": "^4.0.144",
+    "@ai-sdk/openai": "^4.0.139",
+    "@ai-sdk/openai-compatible": "^3.0.108",
+    "ai": "^7.1.13",
     "cors": "^2.8.6",
     "debug": "^4.4.3",
     "dotenv": "^18.0.10",
