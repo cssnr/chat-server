@@ -113,6 +113,7 @@ Environment Variables (can be placed in a `settings.env` file).
 | [INSTRUCTIONS_CHAT](#INSTRUCTIONS)          | -                                   | System Instructions for Chat          |
 | [INSTRUCTIONS_COMPLETION](#INSTRUCTIONS)    | -                                   | System Instructions for Completion    |
 | [INSTRUCTIONS_OBJECT](#INSTRUCTIONS)        | -                                   | System Instructions for Object        |
+| `FLEX_FALLBACK`**¹**                        | -                                   | Retry without `serviceTier: "flex"` on `flex_unavailable` |
 | `DISABLE_CLIENT_INSTRUCTIONS`**¹**          | -                                   | Ignore Client System Instructions     |
 | `AI_SDK_LOG_WARNINGS`**¹**                  | -                                   | Enable SDK Warnings Logging           |
 | `CORS_ORIGINS`                              | -                                   | Allowed CORS Origins (supports \*)    |
@@ -160,6 +161,14 @@ PROVIDER_OPTIONS='{"openai":{"serviceTier":"flex","reasoningEffort":"low"}}'
 You are responsible for providing valid options for the chosen model.
 The SDK supports providing provider options for multiple providers simultaneously.
 The value is only checked for valid JSON at startup and will fail at runtime if it contains invalid options.
+
+If you use OpenAI Flex (`serviceTier: "flex"`), you can enable automatic fallback on transient flex capacity errors by setting:
+
+```text
+FLEX_FALLBACK=true
+```
+
+When enabled (or when a request includes `"flexFallback": true`), the server retries the same request once without the `serviceTier: "flex"` option if the provider returns `flex_unavailable`. The retry only happens before any output is streamed to the client, so responses are never mixed.
 
 #### PROVIDER_USER_AGENT
 
