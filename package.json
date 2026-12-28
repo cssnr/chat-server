@@ -17,11 +17,11 @@
     "tsc": "npx tsc --noEmit"
   },
   "dependencies": {
-    "@ai-sdk/anthropic": "^4.0.124",
-    "@ai-sdk/google": "^4.0.144",
-    "@ai-sdk/openai": "^4.0.139",
-    "@ai-sdk/openai-compatible": "^3.0.108",
-    "ai": "^7.1.13",
+    "@ai-sdk/anthropic": "^4.0.129",
+    "@ai-sdk/google": "^4.0.149",
+    "@ai-sdk/openai": "^4.0.145",
+    "@ai-sdk/openai-compatible": "^3.0.112",
+    "ai": "^7.1.21",
     "cors": "^2.8.6",
     "debug": "^4.4.3",
     "dotenv": "^18.0.10",
@@ -40,6 +40,9 @@
     "prettier": "^3.10.3",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "typescript-eslint": "^8.77.0"
+  },
+  "allowScripts": {
+    "esbuild": true
   }
 }
